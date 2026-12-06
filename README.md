@@ -5,3 +5,4 @@ through a pull request, a required check and a merge queue, as on `clean-base`. 
 Shipped once by Constraint Base (ENG-442).
 ENG-442 ship test from today's app, 2026-12-06T02:18
 ENG-442 ship test from the new app, 2026-12-06T02:41
+ENG-442 ship edge 1 from the new app, 2026-12-06T04:52
