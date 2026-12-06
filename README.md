@@ -1,4 +1,4 @@
-# ship-test
+# ship-test (today's app 1, 02:47)
 
 A public test repository for the real ship of Constraint Base (ENG-442): a ticket is shipped from the new app
 through a pull request, a required check and a merge queue, as on `clean-base`. Nothing here is secret or real.
