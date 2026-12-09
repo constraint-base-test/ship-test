@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ENG-589 layouts page</title>
+<style>body{font:15px -apple-system,sans-serif;margin:24px;color:#222;background:#fafafa}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:8px}h1{color:#5b3fd6}.box{height:900px;background:linear-gradient(#eef,#fee);margin-top:16px;padding:12px}</style></head>
+<body><h1>ENG-589 PAGE-TITLE: the three layouts</h1>
+<p id="js">SCRIPT-DID-NOT-RUN</p>
+<table><tr><th>Layout</th><th>Columns</th><th>Notes</th></tr><tr><td>Alpha</td><td>1</td><td>single column</td></tr><tr><td>Beta</td><td>2</td><td>two columns</td></tr><tr><td>Gamma</td><td>3</td><td>three columns</td></tr></table>
+<p><a id="ext" href="https://example.com/">external link</a> · <button id="btn" onclick="document.getElementById('clicked').textContent='BUTTON-CLICKED'">a button in the page</button> <span id="clicked"></span></p>
+<img id="img" src="https://example.com/x.png" alt="EXTERNAL-IMG-ALT" width="40" height="20">
+<div class="box">A tall box so the page scrolls. PAGE-BOTTOM is below.</div><p>PAGE-BOTTOM</p>
+<script>
+const r = [];
+r.push('SCRIPT-RAN');
+try { r.push('parent.document: ' + (window.parent.document ? 'READABLE' : 'null')) } catch (e) { r.push('parent.document: blocked') }
+try { r.push('parent.hq: ' + (window.parent.hq ? 'READABLE' : 'none')) } catch (e) { r.push('parent.hq: blocked') }
+try { localStorage.setItem('x','1'); r.push('localStorage: WORKS') } catch (e) { r.push('localStorage: blocked') }
+try { r.push('cookie: ' + (document.cookie === '' ? 'empty' : 'HAS')) } catch (e) { r.push('cookie: blocked') }
+r.push('origin: ' + location.origin);
+const show = () => document.getElementById('js').textContent = r.join(' | ');
+show();
+fetch('https://example.com/').then(x => r.push('fetch: REACHED ' + x.status), e => r.push('fetch: blocked')).then(show);
+document.getElementById('img').onload = () => { r.push('img: LOADED'); show() };
+document.getElementById('img').onerror = () => { r.push('img: blocked'); show() };
+</script></body></html>
