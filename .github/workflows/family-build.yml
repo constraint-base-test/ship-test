@@ -1,0 +1,18 @@
+name: Family build
+# Test fixture (ENG-588): Constraint merges the base and each child branch of a ticket family into
+# family/<base>/<parent key> and reads the check run "family-build".
+# It fails while any file under eng588/ holds the marker line (so a test child can break it and fix it).
+on:
+  push:
+    branches: ['family/**']
+permissions:
+  contents: read
+jobs:
+  family-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test -f README.md
+          if grep -rl "BREAK-FAMILY-BUILD" eng588/ 2>/dev/null; then echo "marker found: the family build fails"; exit 1; fi
+          echo "family build passes"
